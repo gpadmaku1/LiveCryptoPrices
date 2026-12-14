@@ -12,11 +12,9 @@ data class SpotPriceResponse(
 @Serializable
 data class SpotPriceDto(
     val amount: String, // a string in the JSON, so a String here. Convert it in toDomain()
-    val base: String,
     val currency: String,
 )
 
-val base: String? = null
 fun SpotPriceDto.toDomain(symbol: String): CryptoPrice = CryptoPrice(
     symbol = symbol,
     price = BigDecimal(amount),

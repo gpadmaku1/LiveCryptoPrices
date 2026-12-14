@@ -11,7 +11,7 @@ interface PriceRepository {
     suspend fun getPrices(symbols: List<String>): List<CryptoPrice>
 }
 
-class CoinbaseRepository(private val api: CoinbaseApi) : PriceRepository {
+class CoinbasePriceRepository(private val api: CoinbaseApi) : PriceRepository {
     override suspend fun getPrices(symbols: List<String>): List<CryptoPrice> {
         return coroutineScope {
             symbols.map { symbol ->

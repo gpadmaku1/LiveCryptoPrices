@@ -1,7 +1,7 @@
 package com.example.livecryptoprices.di
 
 import com.example.livecryptoprices.data.remote.CoinbaseApi
-import com.example.livecryptoprices.data.repository.CoinbaseRepository
+import com.example.livecryptoprices.data.repository.CoinbasePriceRepository
 import com.example.livecryptoprices.data.repository.PriceRepository
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -27,5 +27,5 @@ class AppContainer {
         .build()
         .create(CoinbaseApi::class.java)
 
-    val priceRepository: PriceRepository = CoinbaseRepository(coinbaseApi)
+    val priceRepository: PriceRepository = CoinbasePriceRepository(coinbaseApi)
 }
