@@ -1,8 +1,7 @@
 package com.example.livecryptoprices
 
 import android.app.Application
-import com.example.livecryptoprices.di.AppContainer
+import dagger.hilt.android.HiltAndroidApp
 
-class LiveCryptoPricesApp: Application() {
-    val container: AppContainer by lazy { AppContainer() }
-}
+@HiltAndroidApp
+class LiveCryptoPricesApp : Application()

@@ -16,22 +16,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.livecryptoprices.LiveCryptoPricesApp
 import com.example.livecryptoprices.ui.state.PricesUiState
 import com.example.livecryptoprices.ui.state.PricesViewModel
 
 @Composable
-fun CryptoPriceList(modifier: Modifier = Modifier) {
-    val app = LocalContext.current.applicationContext as LiveCryptoPricesApp
-    val viewModel = viewModel {
-        PricesViewModel(app.container.priceRepository)
-    }
-
+fun CryptoPriceList(modifier: Modifier = Modifier, viewModel: PricesViewModel = hiltViewModel()) {
     val priceListUiState by viewModel.priceListUiState.collectAsStateWithLifecycle()
+
     Column(modifier = modifier.fillMaxSize()) {
         when (val state = priceListUiState) {
             PricesUiState.Loading -> {

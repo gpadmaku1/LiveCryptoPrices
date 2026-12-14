@@ -6,12 +6,13 @@ import com.example.livecryptoprices.data.remote.toDomain
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import javax.inject.Inject
 
 interface PriceRepository {
     suspend fun getPrices(symbols: List<String>): List<CryptoPrice>
 }
 
-class CoinbasePriceRepository(private val api: CoinbaseApi) : PriceRepository {
+class CoinbasePriceRepository @Inject constructor(private val api: CoinbaseApi) : PriceRepository {
     override suspend fun getPrices(symbols: List<String>): List<CryptoPrice> {
         return coroutineScope {
             symbols.map { symbol ->
