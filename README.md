@@ -1,3 +1,6 @@
-manual DI, debounce search, combine of flows, optimistic favourites with rollback.
-Snackbar for errors on rollback 
-View model tests
+coinbase spot api
+retrofit
+kotlinxserialization
+hilt di
+polling and refreshing prices every 10 seconds
+view model tests
